@@ -1,0 +1,25 @@
+#include <stdio.h>
+int main() {
+    int n, original, digits = 0, sum = 0;
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+    original = n;
+    int temp = n;
+    while (temp != 0) {
+        digits++;
+        temp /= 10;
+    }
+    temp = n;
+    while (temp != 0) {
+        int digit = temp % 10;
+        sum += pow(digit, digits);
+        temp /= 10;
+    }
+    if (sum == original) {
+        printf("%d is an Armstrong number.\n", original);
+    } else {
+        printf("%d is not an Armstrong number.\n", original);
+    }
+
+    return 0;
+}
